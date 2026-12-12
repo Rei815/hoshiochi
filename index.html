@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星墜ちのシデラ</title>
+<meta name="description" content="地上に開いた大穴を、層ごとに下りていく Minecraft Java版の Mod。ダウンロードと入れ方、友達とサーバーで遊ぶ方法。">
+<meta property="og:title" content="星墜ちのシデラ">
+<meta property="og:description" content="地上に開いた大穴を、層ごとに下りていく Minecraft Java版の Mod。">
+<meta property="og:image" content="https://rei815.github.io/hoshiochi/img/ogp.jpg">
+<meta property="og:url" content="https://rei815.github.io/hoshiochi/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14261f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--moss:#14261f;--mauve:#33263d;--indigo:#171d38;--deep:#0d1122;--ink:#eef3ea;--soft:#c3cfc4;--lichen:#d6ee8b;--line:rgb(238 243 234/.2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--moss);color:var(--ink);font:400 16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip;line-break:strict}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Zen Antique","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400;line-height:1.25;margin:0;text-wrap:balance;word-break:auto-phrase}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:clamp(21px,2.4vw,26px)}
+p{margin:0;max-width:38em}
+a{color:var(--lichen);text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--lichen);outline-offset:3px;border-radius:4px}
+code{font:500 .92em/1.5 Consolas,"SFMono-Regular",Menlo,monospace;background:rgb(0 0 0/.3);padding:.15em .45em;border-radius:4px;overflow-wrap:anywhere}
+.band{padding:clamp(52px,7vw,96px) max(5vw,18px)}
+.in{max-width:1160px;margin:auto}
+
+nav{position:sticky;top:0;z-index:2;background:var(--moss);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw - 14px,4px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;padding:13px 14px;min-height:44px;font-size:15px}
+nav a:hover{color:var(--lichen)}
+
+.hero{position:relative;min-height:min(86svh,760px);display:grid;align-items:end;background:#2f4a41 url(img/hero.webp) 50% 30%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgb(20 38 31/0) 25%,rgb(20 38 31/.82) 72%,var(--moss))}
+.hero .in{position:relative;width:100%;margin:auto auto 0}
+.hero.band{padding-bottom:clamp(36px,5vw,60px)}
+h1{font-size:clamp(42px,8.4vw,92px);line-height:1.1;word-break:keep-all}
+.lead{font-size:clamp(17px,1.9vw,20px);margin-top:16px}
+.get{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:10px 26px;background:var(--lichen);color:#17230d;font-weight:700;font-size:17px;text-decoration:none;border-radius:6px}
+.btn:hover{background:#e6f8ab}
+.meta{color:var(--soft);font-size:15px;line-height:1.6}
+
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,6vw,88px);align-items:start}
+.split>div:first-child p{margin-top:16px;color:var(--soft)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);padding:20px 0;border-top:1px solid var(--line)}
+ol.steps>li:last-child{border-bottom:1px solid var(--line)}
+ol.steps>li::before{content:counter(s);font:400 34px/1.1 "Zen Antique",serif;color:var(--lichen)}
+ol.steps b{display:block;font-weight:700;font-size:18px;line-height:1.6}
+ol.steps span{display:block;color:var(--soft)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;min-height:44px;font-weight:700}
+details>:not(summary){margin:0 0 18px;color:var(--soft)}
+details ul,details ol{padding-left:1.4em}
+details li+li{margin-top:6px}
+
+.layer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:stretch}
+.layer>img{width:100%;height:100%;min-height:340px;max-height:560px;object-fit:cover}
+.layer>div{padding:clamp(32px,4.6vw,72px) max(4vw,18px);align-self:center}
+.layer.flip>img{order:2}
+.layer p+p{margin-top:12px}
+.layer p{margin-top:16px}
+.depth{font:400 clamp(26px,3vw,36px)/1.2 "Zen Antique",serif;color:var(--lichen);margin:6px 0 0}
+.l1{background:#1b3329}.l2{background:var(--mauve)}.l3{background:var(--indigo)}
+.l3 svg{display:block;width:100%;height:100%;min-height:340px;max-height:560px}
+.intro{background:#1b3329;padding-bottom:40px}
+.intro p{margin-top:14px;color:var(--soft)}
+
+.join{background:var(--mauve)}
+dl{margin:0}
+dl>div{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 24px}
+dl>div:last-child{border-bottom:1px solid var(--line)}
+dt{font-weight:700}
+dd{margin:0;color:var(--soft)}
+.host{background:var(--indigo)}
+.host .btn{margin-top:24px}
+.sub{margin:44px 0 14px}
+.help{background:var(--deep)}
+footer{background:var(--deep);border-top:1px solid var(--line);color:var(--soft);font-size:14px;line-height:1.7;padding:32px max(5vw,18px) 48px}
+footer p+p{margin-top:8px}
+.hash{font-size:13px;overflow-wrap:anywhere}
+
+@media(max-width:820px){
+ .split,.layer{grid-template-columns:minmax(0,1fr)}
+ .layer.flip>img{order:0}
+ .layer>img,.l3 svg{min-height:0;height:auto;aspect-ratio:16/10}
+ dl>div{grid-template-columns:minmax(0,1fr)}
+ .btn{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="in">
+  <h1>星墜ちの<wbr>シデラ</h1>
+  <p class="lead">地上に開いた直径 1,000m ほどの大穴を、層ごとに下りていく Minecraft の Mod。<br>下りるのはたやすく、上るのはつらい。</p>
+  <div class="get">
+   <a class="btn" href="files/hoshiochi-setup-0.9.2.zip" download>Mod をダウンロード</a>
+   <p class="meta">0.9.2（2026年12月12日）・zip 1.1MB<br>Windows / Minecraft Java版 26.4</p>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="ページ内の移動">
+ <a href="#install">入れ方</a><a href="#layers">穴の中</a><a href="#join">サーバーに入る</a><a href="#host">サーバーを立てる</a><a href="#help">困った時</a>
+</nav>
+
+<main>
+<section class="band" id="install">
+ <div class="in split">
+  <div>
+   <h2>入れ方</h2>
+   <p>公式の Minecraft Launcher を使います。一度も開いたことがなければ、先に起動してログインしておいてください。</p>
+   <p>いつものワールドや mods には触りません。専用のフォルダに入ります。</p>
+  </div>
+  <div>
+   <ol class="steps">
+    <li><div><b>zip を展開する</b><span>ダウンロードした zip を右クリックして「すべて展開」。</span></div></li>
+    <li><div><b>Minecraft Launcher を閉じる</b><span>開いたままだと、起動構成がうまく追加されないことがあります。</span></div></li>
+    <li><div><b><code>setup.bat</code> をダブルクリックする</b><span>「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」。</span></div></li>
+    <li><div><b>起動構成「星墜ちのシデラ」で「プレイ」</b><span>初回は Minecraft 本体のダウンロードで少し待ちます。</span></div></li>
+    <li><div><b>新しいワールドを作る</b><span>ワールドの種類は「標準」。穴の縁にある町の宿で目覚めます。</span></div></li>
+   </ol>
+   <details>
+    <summary><code>setup.bat</code> がすること</summary>
+    <ul>
+     <li>Fabric Loader 0.20.1 を入れる</li>
+     <li>専用フォルダ <code>.minecraft\hoshiochi</code> を作り、この Mod と Fabric API、Sodium（描画を速くする Mod）を入れる。Fabric API と Sodium は Modrinth からダウンロードします</li>
+     <li>言語やキー操作などの設定を専用フォルダへ写す。描画距離は 12 以上にする</li>
+     <li>ランチャーに起動構成を追加する。元の設定ファイルは控えを取ります</li>
+    </ul>
+   </details>
+   <details>
+    <summary>自分で入れる</summary>
+    <ol>
+     <li>Minecraft 26.4 に、<a href="https://fabricmc.net/use/installer/">Fabric Loader</a> 0.20.1 以上を入れる</li>
+     <li><a href="https://modrinth.com/mod/fabric-api">Fabric API</a> 0.169.2+26.4 以上をダウンロードする</li>
+     <li>Fabric API の jar と、zip の中の <code>hoshiochi-0.9.2.jar</code> を mods フォルダに入れる</li>
+    </ol>
+   </details>
+   <details>
+    <summary>新しい版にする・消す</summary>
+    <ul>
+     <li>新しい版にする：新しい zip を展開して、<code>setup.bat</code> をもう一度開く</li>
+     <li>消す：ランチャーの「起動構成」タブで「星墜ちのシデラ」を削除し、<code>.minecraft\hoshiochi</code> フォルダを消す。このフォルダにはワールドも入っています</li>
+    </ul>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section id="layers">
+ <div class="band intro"><div class="in">
+  <h2>穴の中</h2>
+  <p>穴の中で上ると「星の重み」がたまり、体が重くなっていきます。重くなりすぎる前に、星灯のそばで休んでください。0.9.2 で行けるのは、第 3 層の底までです。</p>
+ </div></div>
+ <article class="layer l1">
+  <img src="img/islands.webp" width="1280" height="720" alt="緑の霧の中に、草と木の生えた浮き島がいくつも散らばる第 1 層">
+  <div>
+   <h3>第 1 層　苔むす縁</h3>
+   <p class="depth">0〜1,200m</p>
+   <p>はじめは壁ぞいの道を下ります。道が崩れた先は、宙に散らばる浮き島を飛び移りながら、どこに下りるかを自分で選びます。</p>
+  </div>
+ </article>
+ <article class="layer l2 flip">
+  <img src="img/cap.webp" width="1280" height="720" loading="lazy" alt="桃色や緑に光るひだが天井いっぱいに広がる、第 2 層の巨大なキノコの笠の裏側">
+  <div>
+   <h3>第 2 層　茸の回廊</h3>
+   <p class="depth">1,200〜2,700m</p>
+   <p>天井いっぱいに広がる大笠の裏から、逆さの塔を経て、霧の濃いキノコの森へ。壁には、前の住人が掘った部屋が残っています。</p>
+  </div>
+ </article>
+ <article class="layer l3">
+  <svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="暗い洞窟に青白い水晶の柱が立ち、細い結晶の橋がかかっている絵">
+   <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2347"/><stop offset="1" stop-color="#3a5590"/></linearGradient>
+   </defs>
+   <rect width="700" height="440" fill="url(#g)"/>
+   <path fill="#2c3c70" d="M0 0h700v60l-60 70-34-64-52 118-46-120-70 46-58-74-64 152-50-140-70 58-60-70-66 106L0 70z"/>
+   <path fill="#31467f" d="M0 440V250l38-70 34 90 40-30 42 200zM560 440l30-170 40-60 34 80 36-40v190z"/>
+   <path fill="#6f9fd6" d="M196 440l22-230 34-70 34 70 20 230z"/><path fill="#a9d4f2" d="M196 440l22-230 34-70v300z"/><path fill="#e2f5ff" d="M218 210l34-70v76z"/>
+   <path fill="#5f8ccb" d="M440 440l14-170 30-62 34 62 22 170z"/><path fill="#93c3ea" d="M440 440l14-170 30-62v232z"/><path fill="#d3edff" d="M454 270l30-62v68z"/>
+   <path fill="#85b7e4" d="M318 440l10-90 18-34 20 34 10 90z"/><path fill="#c1e3f8" d="M318 440l10-90 18-34v124z"/>
+   <path fill="none" stroke="#d3edff" stroke-width="7" d="M284 236q88 34 172 30"/><path fill="none" stroke="#7fb0de" stroke-width="3" d="M284 242q88 34 172 30"/>
+   <path fill="#20305e" d="M0 440v-44l120-18 130 22 140-16 150 20 160-24v60z"/>
+   <path fill="#a9d4f2" d="M92 396l8-34 12-16 8 18 4 30zM588 398l6-26 12-16 12 18 4 26zM398 402l5-20 9-10 8 12 3 18z"/>
+  </svg>
+  <div>
+   <h3>第 3 層　水晶の断崖</h3>
+   <p class="depth">2,700〜4,700m</p>
+   <p>光る水晶の絶壁を下りて、音のひびく大洞へ。結晶の橋は、乗るとひびが入って抜け落ちます。走らず、止まらずに渡ってください。</p>
+  </div>
+ </article>
+</section>
+
+<section class="band join" id="join">
+ <div class="in split">
+  <div>
+   <h2>サーバーに入る</h2>
+   <p>参加する人は全員、サーバーと同じ版の Mod を入れておきます。いまの版は 0.9.2 です。</p>
+  </div>
+  <div>
+   <ol class="steps">
+    <li><div><b>起動構成「星墜ちのシデラ」で起動する</b></div></li>
+    <li><div><b>「マルチプレイ」→「サーバーを追加」</b></div></li>
+    <li><div><b>サーバーアドレスを入れて入る</b><span>アドレスは、サーバーを立てた人に聞いてください。</span></div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band host" id="host">
+ <div class="in split">
+  <div>
+   <h2>サーバーを立てる</h2>
+   <p>友達と遊ぶ時に、1 人だけが用意します。Windows の PC と Java 25 が必要です。公式ランチャーで Minecraft 26.4 を起動したことがあれば、その Java を自動で使います。</p>
+   <a class="btn" href="files/hoshiochi-server-0.9.2.zip" download>サーバー用をダウンロード</a>
+   <p class="meta">0.9.2・zip 3.1MB</p>
+  </div>
+  <div>
+   <ol class="steps">
+    <li><div><b>zip を空いているフォルダに展開する</b><span>ワールドもこのフォルダにできます。</span></div></li>
+    <li><div><b><code>start.bat</code> をダブルクリックする</b><span>初回だけ、<a href="https://aka.ms/MinecraftEULA">Minecraft の利用規約（EULA）</a>に同意するか聞かれます。読んで同意する場合は <code>yes</code> と入力します。そのあとサーバー本体のダウンロードで少し待ちます。</span></div></li>
+    <li><div><b>「Done」と出たら起動完了</b><span>止める時は、黒い画面で <code>stop</code> と入力して Enter。</span></div></li>
+    <li><div><b>入る人を登録する</b><span>登録した人だけが入れる設定で始まります。黒い画面で <code>whitelist add 名前</code> と入力して、自分と友達を 1 人ずつ登録してください。名前は Minecraft のプレイヤー名です。</span></div></li>
+   </ol>
+   <h3 class="sub">友達に伝えるアドレス</h3>
+   <dl>
+    <div><dt>サーバーの PC で遊ぶ</dt><dd><code>localhost</code></dd></div>
+    <div><dt>同じ家の Wi-Fi</dt><dd>起動した時に画面に出る <code>192.168.x.x:25565</code></dd></div>
+    <div><dt>離れた所から</dt><dd><a href="https://playit.gg/">playit.gg</a> を使うと、ルーターの設定をせずに済みます。Minecraft Java版のトンネルを作り、表示されたアドレスを伝えます。使わない場合は、ルーターで 25565（TCP）をサーバーの PC へ転送し、グローバル IP に <code>:25565</code> を付けて伝えます。どちらも、アドレスは一緒に遊ぶ人にだけ教えてください。</dd></div>
+   </dl>
+   <h3 class="sub">設定</h3>
+   <dl>
+    <div><dt>登録を取り消す</dt><dd>黒い画面で <code>whitelist remove 名前</code></dd></div>
+    <div><dt>管理者にする</dt><dd>黒い画面で <code>op 名前</code></dd></div>
+    <div><dt>メモリを増やす</dt><dd><code>start.ps1</code> の <code>$MemoryGB</code> を変える（初期値は 4）</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="band help" id="help">
+ <div class="in split">
+  <div><h2>困った時</h2></div>
+  <dl>
+   <div><dt>サーバーに入れない</dt><dd>Mod の版がサーバーと同じか、サーバーを立てた人に <code>whitelist add</code> で登録してもらったかを確かめてください。同じ家の中でも入れない時は、サーバーの PC で Windows のファイアウォールを確認し、プライベート ネットワークを許可します。</dd></div>
+   <div><dt>「Java 25 が見つからなかった」と出る</dt><dd>公式ランチャーで Minecraft 26.4 を一度起動するか、<a href="https://adoptium.net/">Temurin 25</a> を入れてから、もう一度 <code>start.bat</code> を開きます。</dd></div>
+   <div><dt>セットアップが途中で止まる</dt><dd>zip を展開せずに開くと止まります。「すべて展開」してから、展開したフォルダの <code>setup.bat</code> を開いてください。</dd></div>
+   <div><dt>景色がおかしい</dt><dd><code>.minecraft\hoshiochi\mods</code> にある、名前が <code>sodium-</code> で始まる jar を消します。</dd></div>
+   <div><dt>町がない</dt><dd>古い版で作ったワールドには町ができません。新しいワールドを作ってください。</dd></div>
+  </dl>
+ </div>
+</section>
+</main>
+
+<footer><div class="in">
+ <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+ <p>サーバー用の zip には、Fabric のサーバー起動ファイルと Fabric API が入っています。Minecraft のサーバー本体は入っていません。</p>
+ <details>
+  <summary>ファイルの SHA-256</summary>
+  <p class="hash">hoshiochi-setup-0.9.2.zip<br><code>bc30cee4f6b63d3573650146ec0af61c3b9c5e27b336903b2a1ac336a4243bc7</code></p>
+  <p class="hash">hoshiochi-server-0.9.2.zip<br><code>b90462855fa72231c9dae1a6db6776916a52d6e6bfa347331fe40f55cac4019a</code></p>
+ </details>
+</div></footer>
+</body>
+</html>
