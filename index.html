@@ -44,6 +44,11 @@ h1{font-size:clamp(42px,8.4vw,92px);line-height:1.1;word-break:keep-all}
 .get{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:56px;padding:10px 26px;background:var(--lichen);color:#17230d;font-weight:700;font-size:17px;text-decoration:none;border-radius:6px}
 .btn:hover{background:#e6f8ab}
+.manual-link{display:inline-block;padding:10px 0;font-weight:700}
+#manual{margin-top:28px;border-top:1px solid var(--line);padding-top:22px}
+#manual ol{padding-left:1.5em}
+#manual li+li{margin-top:8px}
+#manual .btn{margin-top:14px}
 .meta{color:var(--soft);font-size:15px;line-height:1.6}
 .update{padding-bottom:0}
 .update h2{margin:8px 0 16px}
@@ -116,6 +121,7 @@ footer p+p{margin-top:8px}
    <a class="btn" href="files/hoshiochi-setup-0.9.4.zip" download>Mod をダウンロード</a>
    <p class="meta">0.9.4（2026年12月13日）・ZIP 1.5 MB<br>Windows / Minecraft Java版 26.4</p>
   </div>
+  <a class="manual-link" href="#manual">Mod 単体（JAR）をダウンロード・手動で更新する ↓</a>
  </div>
 </header>
 
@@ -160,7 +166,7 @@ footer p+p{margin-top:8px}
    <ol class="steps">
     <li><div><b>zip を展開する</b><span>ダウンロードした zip を右クリックして「すべて展開」。</span></div></li>
     <li><div><b>Minecraft Launcher を閉じる</b><span>開いたままだと、起動構成がうまく追加されないことがあります。</span></div></li>
-    <li><div><b><code>setup.bat</code> をダブルクリックする</b><span>「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」。</span></div></li>
+    <li><div><b><code>setup.bat</code> をダブルクリックする</b><span>展開や起動を Windows がブロックした場合は、そこで中止してください。<a href="#manual">手動での入れ方</a>もあります。</span></div></li>
     <li><div><b>起動構成「星墜ちのシデラ」で「プレイ」</b><span>初回は Minecraft 本体のダウンロードで少し待ちます。</span></div></li>
     <li><div><b>新しいワールドを作る</b><span>ワールドの種類は「標準」。穴の縁にある町の宿で目覚めます。</span></div></li>
    </ol>
@@ -173,14 +179,28 @@ footer p+p{margin-top:8px}
      <li>ランチャーに起動構成を追加する。元の設定ファイルは控えを取ります</li>
     </ul>
    </details>
-   <details>
-    <summary>自分で入れる</summary>
+   <section id="manual" aria-labelledby="manual-title">
+    <h3 id="manual-title">手動で更新する</h3>
+    <p>以前のセットアップで遊んでいる方は、シデラ本体だけを入れ替えられます。ZIP の展開や <code>setup.bat</code> の実行は不要です。</p>
+    <a class="btn" href="files/hoshiochi-0.9.4.jar" download>Mod 単体をダウンロード</a>
+    <p class="meta">0.9.4・JAR 1.7 MB ／ Minecraft Java版 26.4</p>
     <ol>
-     <li>Minecraft 26.4 に、<a href="https://fabricmc.net/use/installer/">Fabric Loader</a> 0.20.1 以上を入れる</li>
-     <li><a href="https://modrinth.com/mod/fabric-api">Fabric API</a> 0.169.2+26.4 以上をダウンロードする</li>
-     <li>Fabric API の jar と、zip の中の <code>hoshiochi-0.9.4.jar</code> を mods フォルダに入れる</li>
+     <li>Minecraft とランチャーを閉じ、ワールドのバックアップを取ります。</li>
+     <li>Windows キーと R を押し、<code>%APPDATA%\.minecraft\hoshiochi\mods</code> を入力して開きます。</li>
+     <li>以前のシデラ本体（例 <code>hoshiochi-0.9.2.jar</code>）を <code>mods</code> の外へ移します。Fabric API と Sodium はそのまま残します。</li>
+     <li>ダウンロードした <code>hoshiochi-0.9.4.jar</code> を開かずにそのフォルダへ入れます。シデラ本体が1つだけになったことを確認します。</li>
+     <li>ランチャーで「星墜ちのシデラ」を選んで起動します。</li>
     </ol>
-   </details>
+    <details>
+    <summary>初めて手動で入れる場合</summary>
+    <ol>
+     <li>Minecraft Java版 26.4 に <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> 0.20.1 以上を入れます。</li>
+     <li>26.4 用の <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> 0.169.2+26.4 以上をダウンロードします。</li>
+     <li>作成した Fabric の起動構成のゲームディレクトリにある <code>mods</code> フォルダに、Fabric API とシデラの JAR を入れます。フォルダがなければ作成します。</li>
+     <li>ランチャーでその Fabric の起動構成を選んで起動します。</li>
+    </ol>
+    </details>
+   </section>
    <details>
     <summary>新しい版にする・消す</summary>
     <ul>
@@ -289,7 +309,7 @@ footer p+p{margin-top:8px}
   <dl>
    <div><dt>サーバーに入れない</dt><dd>Mod の版がサーバーと同じか、サーバーを立てた人に <code>whitelist add</code> で登録してもらったかを確かめてください。同じ家の中でも入れない時は、サーバーの PC で Windows のファイアウォールを確認し、プライベート ネットワークを許可します。</dd></div>
    <div><dt>「Java 25 が見つからなかった」と出る</dt><dd>公式ランチャーで Minecraft 26.4 を一度起動するか、<a href="https://adoptium.net/">Temurin 25</a> を入れてから、もう一度 <code>start.bat</code> を開きます。</dd></div>
-   <div><dt>セットアップが途中で止まる</dt><dd>zip を展開せずに開くと止まります。「すべて展開」してから、展開したフォルダの <code>setup.bat</code> を開いてください。</dd></div>
+   <div><dt>Windows が展開や起動をブロックした</dt><dd>保護設定は変更せず、途中まで展開したファイルは実行しないでください。<a href="#manual">Mod 単体のダウンロードと手動更新</a>をご覧ください。JAR も警告された場合はインストールを中止してください。</dd></div>
    <div><dt>遠くの街並みや霧が気になる</dt><dd>設定の「縁町の遠景」か <code>/rimview off</code> で遠景を切れます。戻すには <code>/rimview on</code>。ほかの人の表示は変わりません。</dd></div>
    <div><dt>町がない</dt><dd>古い版で作ったワールドには町ができません。新しいワールドを作ってください。</dd></div>
   </dl>
@@ -302,6 +322,7 @@ footer p+p{margin-top:8px}
  <p>サーバー用の zip には、Fabric のサーバー起動ファイルと Fabric API が入っています。Minecraft のサーバー本体は入っていません。</p>
  <details>
   <summary>ファイルの SHA-256</summary>
+  <p class="hash">hoshiochi-0.9.4.jar<br><code>5ce29f28c502f96678cae28755da1d7f32610a0e17b6b69f66c238a7fc6db0a8</code></p>
   <p class="hash">hoshiochi-setup-0.9.4.zip<br><code>1ddf805a366e4860e6dd7add47df4acf1b61e1c3616a9c34dba2396612ab3891</code></p>
   <p class="hash">hoshiochi-server-0.9.4.zip<br><code>ab617f4c4856c7f3e24fe1fad2e0b76787d54d8594751696ad905790cbb16bae</code></p>
  </details>
