@@ -109,6 +109,8 @@ footer p+p{margin-top:8px}
  .btn{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.scenes.deep-scenes {grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));}
+.deep-scenes article{padding:1.1rem;}
 </style>
 </head>
 <body>
@@ -118,23 +120,23 @@ footer p+p{margin-top:8px}
   <h1>星墜ちの<wbr>シデラ</h1>
   <p class="lead">地上に開いた直径 1,000m ほどの大穴を、層ごとに下りていく Minecraft の Mod。<br>下りるのはたやすく、上るのはつらい。</p>
   <div class="get">
-   <a class="btn" href="files/hoshiochi-setup-0.9.4.zip" download>Mod をダウンロード</a>
-   <p class="meta">0.9.4（2026年12月13日）・ZIP 1.5 MB<br>Windows / Minecraft Java版 26.4</p>
+   <a class="btn" href="files/hoshiochi-setup-0.10.0.zip" download>Mod をダウンロード</a>
+   <p class="meta">0.10.0（2026年12月15日）・ZIP 1.9 MB<br>Windows / Minecraft Java版 26.4</p>
   </div>
   <a class="manual-link" href="#manual">Mod 単体（JAR）をダウンロード・手動で更新する ↓</a>
  </div>
 </header>
 
 <nav aria-label="ページ内の移動">
- <a href="#install">入れ方</a><a href="#update">0.9.4 の新要素</a><a href="#layers">穴の中</a><a href="#join">サーバーに入る</a><a href="#host">サーバーを立てる</a><a href="#help">困った時</a>
+ <a href="#install">入れ方</a><a href="#update">0.10.0 の新要素</a><a href="#layers">穴の中</a><a href="#join">サーバーに入る</a><a href="#host">サーバーを立てる</a><a href="#help">困った時</a>
 </nav>
 
 <main>
 <section class="band update" id="update">
  <div class="in">
-  <p class="version">0.9.4 の新要素</p>
-  <h2>縁町と潜り手の手帳</h2>
-  <p>大時計塔を目印に、市場から水辺の工房へ。崖下街の吊り橋を渡ると、帰星の灯台まで歩いて行けます。町を見て回ったら、手帳を片手に大穴へ出発しましょう。</p>
+  <p class="version">0.10.0 の新要素</p>
+  <h2>星の核と深層の遺物</h2>
+  <p>第7層「星の核」までの道がつながりました。滝の裏、割れ窯の上、石になった大樹の枝先。第4〜7層には、それぞれの土地にしかない遺物が一つずつ眠っています。</p>
   <div class="scenes">
    <article>
     <a href="img/rim-clock.png"><img src="img/rim-clock.png" width="1600" height="900" loading="lazy" alt="朝の縁町。星暦の大時計塔と大穴に沿って続く家並み"></a>
@@ -144,15 +146,15 @@ footer p+p{margin-top:8px}
    <article>
     <a href="img/rim-market.png"><img src="img/rim-market.png" width="1600" height="900" loading="lazy" alt="黄色と紺のひさしが並ぶ市場の路地と、頭上の渡り廊下"></a>
     <h3>手帳に残る発見</h3>
-    <p>手帳を右クリックすると、第1層の地図や遺物・生物の図鑑が開きます。光の縁で古い硬貨を見つけたら、遺物館へ。手帳に初めて載せる1枚は無料で鑑定できます。</p>
+    <p>手帳の遺物図鑑で、噂から少しずつ手掛かりを開けます。気になる場所では、手帳を主手に持って、しゃがみながら右クリック。見つけた品は縁町の遺物館で鑑定できます。</p>
    </article>
    <article>
     <a href="img/rim-beacon.png"><img src="img/rim-beacon.png" width="1600" height="900" loading="lazy" alt="夜の崖沿いの帰り道。ランタンが並ぶ先に立つ帰星の灯台"></a>
     <h3>灯りをたどって帰る</h3>
-    <p>野営地の焚き火を右クリックすると、復活地点を登録できます。ネザシ討伐後は上昇井戸を乗り継いで地上へ。星の重みがたまったら、途中の星灯でひと休み。</p>
+    <p>深層へ向かう前に、第3層の野営地で復活地点を登録しましょう。星灯は休むための灯りで、復活地点にはなりません。主の戦利品は拾って縁町の組合へ持ち帰ります。</p>
    </article>
   </div>
-  <aside><strong>新しい縁町で遊ぶには</strong>　種類を「標準」にして新規ワールドを作ってください。以前の町はそのまま残ります。更新前にセーブのバックアップをおすすめします。</aside>
+  <aside><strong>新しい縁町で遊ぶには</strong>　種類を「標準」にして新規ワールドを作ってください。更新前にセーブをバックアップしてください。生成済みの地形や町は作り直しません。深層の遺物には、古い地形でも調べられる場所があります。</aside>
  </div>
 </section>
 <section class="band" id="install">
@@ -182,13 +184,13 @@ footer p+p{margin-top:8px}
    <section id="manual" aria-labelledby="manual-title">
     <h3 id="manual-title">手動で更新する</h3>
     <p>以前のセットアップで遊んでいる方は、シデラ本体だけを入れ替えられます。ZIP の展開や <code>setup.bat</code> の実行は不要です。</p>
-    <a class="btn" href="files/hoshiochi-0.9.4.jar" download>Mod 単体をダウンロード</a>
-    <p class="meta">0.9.4・JAR 1.7 MB ／ Minecraft Java版 26.4</p>
+    <a class="btn" href="files/hoshiochi-0.10.0.jar" download>Mod 単体をダウンロード</a>
+    <p class="meta">0.10.0・JAR 2.0 MB ／ Minecraft Java版 26.4</p>
     <ol>
      <li>Minecraft とランチャーを閉じ、ワールドのバックアップを取ります。</li>
      <li>Windows キーと R を押し、<code>%APPDATA%\.minecraft\hoshiochi\mods</code> を入力して開きます。</li>
      <li>以前のシデラ本体（例 <code>hoshiochi-0.9.2.jar</code>）を <code>mods</code> の外へ移します。Fabric API と Sodium はそのまま残します。</li>
-     <li>ダウンロードした <code>hoshiochi-0.9.4.jar</code> を開かずにそのフォルダへ入れます。シデラ本体が1つだけになったことを確認します。</li>
+     <li>ダウンロードした <code>hoshiochi-0.10.0.jar</code> を開かずにそのフォルダへ入れます。シデラ本体が1つだけになったことを確認します。</li>
      <li>ランチャーで「星墜ちのシデラ」を選んで起動します。</li>
     </ol>
     <details>
@@ -215,7 +217,7 @@ footer p+p{margin-top:8px}
 <section id="layers">
  <div class="band intro"><div class="in">
   <h2>穴の中</h2>
-  <p>穴の中で上ると「星の重み」がたまり、体が重くなっていきます。重くなりすぎる前に、星灯のそばで休んでください。0.9.4 で行けるのは、第 3 層の底までです。</p>
+  <p>穴の中で上ると「星の重み」がたまり、体が重くなっていきます。重くなりすぎる前に、星灯のそばで休んでください。穴は第7層、深さ13,700mの星の核まで続きます。</p>
  </div></div>
  <article class="layer l1">
   <img src="img/islands.webp" width="1280" height="720" alt="緑の霧の中に、草と木の生えた浮き島がいくつも散らばる第 1 層">
@@ -254,13 +256,21 @@ footer p+p{margin-top:8px}
    <p>光る水晶の絶壁を下りて、音のひびく大洞へ。結晶の橋は、乗るとひびが入って抜け落ちます。走らず、止まらずに渡ってください。</p>
   </div>
  </article>
+ <div class="band"><div class="in">
+  <div class="scenes deep-scenes">
+   <article><h3>第 4 層　白い棚田</h3><p class="depth">4,700〜7,200m</p><p>白い段丘を滝がいくつも落ちていきます。水の向こうに、こちらを見返すような光が見えます。</p></article>
+   <article><h3>第 5 層　灰の熱窟</h3><p class="depth">7,200〜8,200m</p><p>黄灯の先に割れた窯。岩壁の細い道に上がると、足元で溶岩が滝になります。</p></article>
+   <article><h3>第 6 層　星骸の森</h3><p class="depth">8,200〜10,700m</p><p>石になった大樹の上を、薄紫の灯と白い枝がつなぎます。</p></article>
+   <article><h3>第 7 層　星の核</h3><p class="depth">10,700〜13,700m</p><p>暗い岩棚を抜けると、星が墜ちたくぼみが開けます。</p></article>
+  </div>
+ </div></div>
 </section>
 
 <section class="band join" id="join">
  <div class="in split">
   <div>
    <h2>サーバーに入る</h2>
-   <p>参加する人は全員、サーバーと同じ版の Mod を入れておきます。いまの版は 0.9.4 です。</p>
+   <p>参加する人は全員、サーバーと同じ版の Mod を入れておきます。いまの版は 0.10.0 です。</p>
   </div>
   <div>
    <ol class="steps">
@@ -277,8 +287,8 @@ footer p+p{margin-top:8px}
   <div>
    <h2>サーバーを立てる</h2>
    <p>友達と遊ぶ時に、1 人だけが用意します。Windows の PC と Java 25 が必要です。公式ランチャーで Minecraft 26.4 を起動したことがあれば、その Java を自動で使います。</p>
-   <a class="btn" href="files/hoshiochi-server-0.9.4.zip" download>サーバー用をダウンロード</a>
-   <p class="meta">0.9.4・ZIP 3.5 MB</p>
+   <a class="btn" href="files/hoshiochi-server-0.10.0.zip" download>サーバー用をダウンロード</a>
+   <p class="meta">0.10.0・ZIP 3.9 MB</p>
   </div>
   <div>
    <ol class="steps">
@@ -322,9 +332,9 @@ footer p+p{margin-top:8px}
  <p>サーバー用の zip には、Fabric のサーバー起動ファイルと Fabric API が入っています。Minecraft のサーバー本体は入っていません。</p>
  <details>
   <summary>ファイルの SHA-256</summary>
-  <p class="hash">hoshiochi-0.9.4.jar<br><code>5ce29f28c502f96678cae28755da1d7f32610a0e17b6b69f66c238a7fc6db0a8</code></p>
-  <p class="hash">hoshiochi-setup-0.9.4.zip<br><code>1ddf805a366e4860e6dd7add47df4acf1b61e1c3616a9c34dba2396612ab3891</code></p>
-  <p class="hash">hoshiochi-server-0.9.4.zip<br><code>ab617f4c4856c7f3e24fe1fad2e0b76787d54d8594751696ad905790cbb16bae</code></p>
+  <p class="hash">hoshiochi-0.10.0.jar<br><code>c7bfe5a8da9d097ab7908c41aee84b7c0bd6e59ba3b3b9c287b8f27769f87b5b</code></p>
+  <p class="hash">hoshiochi-setup-0.10.0.zip<br><code>c57f4d0152ff278845941eaa82dd285e7b136b11dd2f1e2cda231a9b1379186e</code></p>
+  <p class="hash">hoshiochi-server-0.10.0.zip<br><code>6ed69ddfc8b6033c36d338aa422122df11d482a2b2ff6817b49f494c04c68ad2</code></p>
  </details>
 </div></footer>
 </body>
