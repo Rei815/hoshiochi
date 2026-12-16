@@ -59,6 +59,10 @@ h1{font-size:clamp(42px,8.4vw,92px);line-height:1.1;word-break:keep-all}
 .scenes h3{margin:16px 0 8px}
 .scenes p{color:var(--soft)}
 .update aside{border-left:3px solid var(--lichen);padding-left:16px}
+.changes{list-style:none;margin:0 0 28px;padding:0;max-width:52em}
+.changes li{padding:12px 0;border-top:1px solid var(--line);color:var(--soft)}
+.changes li:last-child{border-bottom:1px solid var(--line)}
+.changes b{color:var(--ink);font-weight:700}
 
 .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,6vw,88px);align-items:start}
 .split>div:first-child p{margin-top:16px;color:var(--soft)}
@@ -131,41 +135,48 @@ footer p+p{margin-top:8px}
   <h1>星墜ちの<wbr>シデラ</h1>
   <p class="lead">地上に開いた直径 1,000m ほどの大穴を、層ごとに下りていく Minecraft の Mod。<br>下りるのはたやすく、上るのはつらい。</p>
   <div class="get">
-   <a class="btn" href="files/hoshiochi-setup-0.10.0.zip" download>Mod をダウンロード</a>
-   <p class="meta">0.10.0（2026年12月15日）・ZIP 1.9 MB<br>Windows / Minecraft Java版 26.4</p>
+   <a class="btn" href="files/hoshiochi-setup-0.11.0.zip" download>Mod をダウンロード</a>
+   <p class="meta">0.11.0（2026年12月16日）・ZIP 1.9 MB<br>Windows / Minecraft Java版 26.4</p>
   </div>
   <a class="manual-link" href="#manual">Mod 単体（JAR）をダウンロード・手動で更新する ↓</a>
  </div>
 </header>
 
 <nav aria-label="ページ内の移動">
- <a href="#install">入れ方</a><a href="#update">0.10.0 の新要素</a><a href="#layers">穴の中</a><a href="#join">サーバーに入る</a><a href="#host">サーバーを立てる</a><a href="#help">困った時</a>
+ <a href="#install">入れ方</a><a href="#update">0.11.0 の新要素</a><a href="#layers">穴の中</a><a href="#join">サーバーに入る</a><a href="#host">サーバーを立てる</a><a href="#help">困った時</a>
 </nav>
 
 <main>
 <section class="band update" id="update">
  <div class="in">
-  <p class="version">0.10.0 の新要素</p>
-  <h2>星の核と深層の遺物</h2>
-  <p>第7層「星の核」までの道がつながりました。滝の裏、割れ窯の上、石になった大樹の枝先。第4〜7層には、それぞれの土地にしかない遺物が一つずつ眠っています。</p>
+  <p class="version">0.11.0 の新要素</p>
+  <h2>深層の帰り道</h2>
+  <p>第3〜7層の壁の中に、帰りの上り道ができました。層の主を倒すと上昇井戸が動き出し、壁から張り出した見晴らしで休みながら、層の上端まで上がれます。上った高さの分だけ星の重みがたまるのは、道を歩いて帰る時と同じです。</p>
   <div class="scenes">
    <article>
-    <a href="img/rim-clock.png"><img src="img/rim-clock.png" width="1600" height="900" loading="lazy" alt="朝の縁町。星暦の大時計塔と大穴に沿って続く家並み"></a>
-    <h3>宿から最初の探窟へ</h3>
-    <p>サバイバルで初めて宿に着くと、パンや松明、石のツルハシ、はしご、水入りバケツがもらえます。第1層の近道では光の粒を追って走ると、追い風に乗れます。</p>
+    <a href="img/starvein-bridge.webp"><img src="img/starvein-bridge.webp" width="1280" height="720" loading="lazy" alt="第7層。紫の霞の中を北の壁へ渡る石の通路と、壁を上っていく銅の筋と見晴らしの灯り"></a>
+    <h3>星脈の縦穴</h3>
+    <p>第7層では、核から北へのびる石畳の角から宙の通路を渡り、北の壁を上ります。星の息を使い終えた人の帰り道です（アマツを倒したワールドだけ）。</p>
    </article>
    <article>
-    <a href="img/rim-market.png"><img src="img/rim-market.png" width="1600" height="900" loading="lazy" alt="黄色と紺のひさしが並ぶ市場の路地と、頭上の渡り廊下"></a>
-    <h3>手帳に残る発見</h3>
-    <p>手帳の遺物図鑑で、噂から少しずつ手掛かりを開けます。気になる場所では、手帳を主手に持って、しゃがみながら右クリック。見つけた品は縁町の遺物館で鑑定できます。</p>
+    <a href="img/reverse-falls.webp"><img src="img/reverse-falls.webp" width="1280" height="720" loading="lazy" alt="第4層の青緑の壁を、泡の柱が下から上へ上っていく逆さ滝と、見晴らしの灯り"></a>
+    <h3>層ごとに違う上り道</h3>
+    <p>第3層は水晶の縦穴、第4層は泡が上へ流れる逆さ滝、第5層は灰の煙道、第6層は骨の縦穴。見晴らしの灯りは縦に並び、霧の向こうからも見えます。</p>
    </article>
    <article>
-    <a href="img/rim-beacon.png"><img src="img/rim-beacon.png" width="1600" height="900" loading="lazy" alt="夜の崖沿いの帰り道。ランタンが並ぶ先に立つ帰星の灯台"></a>
-    <h3>灯りをたどって帰る</h3>
-    <p>深層へ向かう前に、第3層の野営地で復活地点を登録しましょう。星灯は休むための灯りで、復活地点にはなりません。主の戦利品は拾って縁町の組合へ持ち帰ります。</p>
+    <a href="img/pit-section.webp"><img src="img/pit-section.webp" width="1280" height="720" loading="lazy" alt="穴の断面図。第1層から最下層まで、層ごとの形と深さの目盛りが並ぶ"></a>
+    <h3>穴の断面図</h3>
+    <p>J キーで開きます。いまの深さ、いちばん深く下りた所、開いた膜、動いている帰り道、下降装置の行き先が一枚で分かります。行ったことのない深さは暗いままです。</p>
    </article>
   </div>
-  <aside><strong>新しい縁町で遊ぶには</strong>　種類を「標準」にして新規ワールドを作ってください。更新前にセーブをバックアップしてください。生成済みの地形や町は作り直しません。深層の遺物には、古い地形でも調べられる場所があります。</aside>
+  <ul class="changes">
+   <li><b>遠くの光</b>　第4〜7層では、見どころや遺物のある所が霧の向こうに光って見えます。床ごしに、下の層の光もうすく透けます。深い所は高さで区域が分かれ、霧の色が変わります。</li>
+   <li><b>下降装置は第6層まで</b>　自分で着いたことのある第4〜6層の発着場へも下りられます。</li>
+   <li><b>持ち帰りの決まり</b>　穴の中ではエンダーチェストを開けません。keepInventory が on でも、倒れると主の品はその場に落ちます。上の層に残したエンダーパールでは引き上げられません。</li>
+   <li><b>星灯</b>　作った星灯は燃料が空の状態で置かれます。星の欠片を入れてから休んでください。</li>
+   <li><b>深層の生き物</b>　第4・5層には、マイクラの敵が出なくなりました。</li>
+  </ul>
+  <aside><strong>上り道で遊ぶには</strong>　種類を「標準」にして新しいワールドを作ってください。前の版で作ったワールドもそのまま遊べますが、第3〜7層の上り道はできません。更新前にセーブのバックアップを取ってください。</aside>
  </div>
 </section>
 <section class="band" id="install">
@@ -195,13 +206,13 @@ footer p+p{margin-top:8px}
    <section id="manual" aria-labelledby="manual-title">
     <h3 id="manual-title">手動で更新する</h3>
     <p>以前のセットアップで遊んでいる方は、シデラ本体だけを入れ替えられます。ZIP の展開や <code>setup.bat</code> の実行は不要です。</p>
-    <a class="btn" href="files/hoshiochi-0.10.0.jar" download>Mod 単体をダウンロード</a>
-    <p class="meta">0.10.0・JAR 2.0 MB ／ Minecraft Java版 26.4</p>
+    <a class="btn" href="files/hoshiochi-0.11.0.jar" download>Mod 単体をダウンロード</a>
+    <p class="meta">0.11.0・JAR 2.1 MB ／ Minecraft Java版 26.4</p>
     <ol>
      <li>Minecraft とランチャーを閉じ、ワールドのバックアップを取ります。</li>
      <li>Windows キーと R を押し、<code>%APPDATA%\.minecraft\hoshiochi\mods</code> を入力して開きます。</li>
-     <li>以前のシデラ本体（例 <code>hoshiochi-0.9.2.jar</code>）を <code>mods</code> の外へ移します。Fabric API と Sodium はそのまま残します。</li>
-     <li>ダウンロードした <code>hoshiochi-0.10.0.jar</code> を開かずにそのフォルダへ入れます。シデラ本体が1つだけになったことを確認します。</li>
+     <li>以前のシデラ本体（例 <code>hoshiochi-0.10.0.jar</code>）を <code>mods</code> の外へ移します。Fabric API と Sodium はそのまま残します。</li>
+     <li>ダウンロードした <code>hoshiochi-0.11.0.jar</code> を開かずにそのフォルダへ入れます。シデラ本体が1つだけになったことを確認します。</li>
      <li>ランチャーで「星墜ちのシデラ」を選んで起動します。</li>
     </ol>
     <details>
@@ -268,7 +279,7 @@ footer p+p{margin-top:8px}
  <div class="in split">
   <div>
    <h2>サーバーに入る</h2>
-   <p>参加する人は全員、サーバーと同じ版の Mod を入れておきます。いまの版は 0.10.0 です。</p>
+   <p>参加する人は全員、サーバーと同じ版の Mod を入れておきます。いまの版は 0.11.0 です。</p>
   </div>
   <div>
    <ol class="steps">
@@ -285,13 +296,13 @@ footer p+p{margin-top:8px}
   <div>
    <h2>サーバーを立てる</h2>
    <p>友達と遊ぶ時に、1 人だけが用意します。Windows の PC と Java 25 が必要です。公式ランチャーで Minecraft 26.4 を起動したことがあれば、その Java を自動で使います。</p>
-   <a class="btn" href="files/hoshiochi-server-0.10.0.zip" download>サーバー用をダウンロード</a>
-   <p class="meta">0.10.0・ZIP 3.9 MB</p>
+   <a class="btn" href="files/hoshiochi-server-0.11.0.zip" download>サーバー用をダウンロード</a>
+   <p class="meta">0.11.0・ZIP 1.9 MB</p>
   </div>
   <div>
    <ol class="steps">
     <li><div><b>zip を空いているフォルダに展開する</b><span>ワールドもこのフォルダにできます。</span></div></li>
-    <li><div><b><code>start.bat</code> をダブルクリックする</b><span>初回だけ、<a href="https://aka.ms/MinecraftEULA">Minecraft の利用規約（EULA）</a>に同意するか聞かれます。読んで同意する場合は <code>yes</code> と入力します。そのあとサーバー本体のダウンロードで少し待ちます。</span></div></li>
+    <li><div><b><code>start.bat</code> をダブルクリックする</b><span>初回だけ、<a href="https://aka.ms/MinecraftEULA">Minecraft の利用規約（EULA）</a>に同意するか聞かれます。読んで同意する場合は <code>yes</code> と入力します。そのあと Fabric のサーバー起動ファイルと Fabric API、サーバー本体のダウンロードで少し待ちます。</span></div></li>
     <li><div><b>「Done」と出たら起動完了</b><span>止める時は、黒い画面で <code>stop</code> と入力して Enter。</span></div></li>
     <li><div><b>入る人を登録する</b><span>登録した人だけが入れる設定で始まります。黒い画面で <code>whitelist add 名前</code> と入力して、自分と友達を 1 人ずつ登録してください。名前は Minecraft のプレイヤー名です。</span></div></li>
    </ol>
@@ -305,7 +316,8 @@ footer p+p{margin-top:8px}
    <dl>
     <div><dt>登録を取り消す</dt><dd>黒い画面で <code>whitelist remove 名前</code></dd></div>
     <div><dt>管理者にする</dt><dd>黒い画面で <code>op 名前</code></dd></div>
-    <div><dt>メモリを増やす</dt><dd><code>start.ps1</code> の <code>$MemoryGB</code> を変える（初期値は 4）</dd></div>
+    <div><dt>メモリを増やす</dt><dd><code>start.ps1</code> の <code>$MemoryGB</code> に数字を書く（初期値の 0 なら、メモリ 16GB 以上の PC で 6、それより少なければ 4）</dd></div>
+    <div><dt>新しい版にする</dt><dd>止めてから、新しい zip の中身を同じフォルダに上書きで展開して <code>start.bat</code> を開きます。ワールドと登録はそのまま残り、古い版の Mod は自動で片づきます。0.10.0 までの zip で立てたサーバーは誰でも入れる設定のままなので、<code>server.properties</code> の <code>white-list</code> と <code>enforce-whitelist</code> を <code>true</code> にしてください。</dd></div>
    </dl>
   </div>
  </div>
@@ -327,12 +339,12 @@ footer p+p{margin-top:8px}
 
 <footer><div class="in">
  <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
- <p>サーバー用の zip には、Fabric のサーバー起動ファイルと Fabric API が入っています。Minecraft のサーバー本体は入っていません。</p>
+ <p>サーバー用の zip には、この Mod と起動用のスクリプトだけが入っています。Fabric のサーバー起動ファイル、Fabric API、Minecraft のサーバー本体は、初めての起動時にそれぞれの配布元からダウンロードします。</p>
  <details>
   <summary>ファイルの SHA-256</summary>
-  <p class="hash">hoshiochi-0.10.0.jar<br><code>c7bfe5a8da9d097ab7908c41aee84b7c0bd6e59ba3b3b9c287b8f27769f87b5b</code></p>
-  <p class="hash">hoshiochi-setup-0.10.0.zip<br><code>c57f4d0152ff278845941eaa82dd285e7b136b11dd2f1e2cda231a9b1379186e</code></p>
-  <p class="hash">hoshiochi-server-0.10.0.zip<br><code>6ed69ddfc8b6033c36d338aa422122df11d482a2b2ff6817b49f494c04c68ad2</code></p>
+  <p class="hash">hoshiochi-0.11.0.jar<br><code>3e4cce4bef88fae54847a64271f7d18494810fd8972522dfc66b70338a131350</code></p>
+  <p class="hash">hoshiochi-setup-0.11.0.zip<br><code>5226875c58688b5098d462bbae9a6f3979ba88ff1d36fea1123dd54addd06f83</code></p>
+  <p class="hash">hoshiochi-server-0.11.0.zip<br><code>7d3e430a75337a52bb14e02324bf71f35f62a846b214fe6fbe0ca3fded78e8d2</code></p>
  </details>
 </div></footer>
 </body>
