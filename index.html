@@ -506,7 +506,7 @@ footer p+p{margin-top:8px}
   <div>
    <ol class="steps">
     <li><div><b>zip を空いているフォルダに展開する</b><span>ワールドもこのフォルダにできます。</span></div></li>
-    <li><div><b><code>start.bat</code> をダブルクリックする</b><span>初回だけ、<a href="https://aka.ms/MinecraftEULA">Minecraft の利用規約（EULA）</a>に同意するか聞かれます。読んで同意する場合は <code>yes</code> と入力します。そのあと Fabric のサーバー起動ファイルと Fabric API、サーバー本体のダウンロードで少し待ちます。</span></div></li>
+    <li><div><b><code>start.bat</code> をダブルクリックする</b><span>初回だけ、<a href="https://aka.ms/MinecraftEULA">Minecraft の利用規約（EULA）</a>に同意するか聞かれます。読んで同意する場合は <code>yes</code> と入力します。続けて「離れた友達も呼ぶ？」と聞かれるので、呼ばない場合はそのまま Enter を押します。そのあと Fabric のサーバー起動ファイルと Fabric API、サーバー本体のダウンロードで少し待ちます。</span></div></li>
     <li><div><b>「Done」と出たら起動完了</b><span>止める時は、黒い画面で <code>stop</code> と入力して Enter。</span></div></li>
     <li><div><b>入る人を登録する</b><span>登録した人だけが入れる設定で始まります。黒い画面で <code>whitelist add 名前</code> と入力して、自分と友達を 1 人ずつ登録してください。名前は Minecraft のプレイヤー名です。</span></div></li>
    </ol>
@@ -514,7 +514,8 @@ footer p+p{margin-top:8px}
    <dl>
     <div><dt>サーバーの PC で遊ぶ</dt><dd><code>localhost</code></dd></div>
     <div><dt>同じ家の Wi-Fi</dt><dd>起動した時に画面に出る <code>192.168.x.x:25565</code></dd></div>
-    <div><dt>離れた所から</dt><dd><a href="https://playit.gg/">playit.gg</a> を使うと、ルーターの設定をせずに済みます。Minecraft Java版のトンネルを作り、表示されたアドレスを伝えます。使わない場合は、ルーターで 25565（TCP）をサーバーの PC へ転送し、グローバル IP に <code>:25565</code> を付けて伝えます。どちらも、アドレスは一緒に遊ぶ人にだけ教えてください。</dd></div>
+    <div><dt>離れた所から</dt><dd>「離れた友達も呼ぶ？」に <code>yes</code> と答えると、<a href="https://playit.gg/">playit.gg</a>（他社の無料の中継）を通して、ルーターの設定をせずに呼べます。画面の案内に沿って無料のアカウント（13 歳から）とトンネルを作ると、友達に送るアドレスが表示されます。アカウントが要るのは、サーバーを立てる人だけです。中継を通るため、遅くなることがあります。</dd></div>
+    <div><dt>離れた所から（中継を使わない）</dt><dd>ルーターで 25565（TCP）をサーバーの PC へ転送し、グローバル IP に <code>:25565</code> を付けて伝えます。どちらの場合も、アドレスは一緒に遊ぶ人にだけ教えてください。</dd></div>
    </dl>
    <h3 class="sub">設定</h3>
    <dl>
@@ -543,12 +544,12 @@ footer p+p{margin-top:8px}
 
 <footer><div class="in">
  <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
- <p>サーバー用の zip には、この Mod と起動用のスクリプトだけが入っています。Fabric のサーバー起動ファイル、Fabric API、Minecraft のサーバー本体は、初めての起動時にそれぞれの配布元からダウンロードします。</p>
+ <p>サーバー用の zip には、この Mod と起動用のスクリプトだけが入っています。Fabric のサーバー起動ファイル、Fabric API、Minecraft のサーバー本体は、初めての起動時にそれぞれの配布元からダウンロードします。離れた友達も呼ぶ場合だけ、playit.gg のプログラムも公式の配布元からダウンロードします。</p>
  <details>
   <summary>ファイルの SHA-256</summary>
   <p class="hash">hoshiochi-0.18.1.jar<br><code>0c21c0c363da3986599da4d1dd44205471c91e1444232291160bc324c3887dd8</code></p>
   <p class="hash">hoshiochi-setup-0.18.1.zip<br><code>8579093c83995237c8baff95351c6a867e19c3a777045d66386164ec65c15ed3</code></p>
-  <p class="hash">hoshiochi-server-0.18.1.zip<br><code>586eb97a3ec7d0a1639ae881d774611f6e802fc5c281b936f08b5164104e78c1</code></p>
+  <p class="hash">hoshiochi-server-0.18.1.zip<br><code>0044200717e1d5461569f5a270e84817da427751e2add27b0f042a21d503cf9a</code></p>
  </details>
 </div></footer>
 </body>
